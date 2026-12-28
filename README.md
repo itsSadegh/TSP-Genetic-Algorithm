@@ -1,31 +1,29 @@
-# TSP-Genetic-Algorithm
+# TSP with a Genetic Algorithm
 
-TSP Genetic Algorithm Python implementation of a Genetic Algorithm to solve the Traveling Salesman Problem (TSP). Optimizes routes using PMX crossover and inversion mutation.
+A Python notebook that looks for short routes in the Traveling Salesman Problem (TSP) with a genetic algorithm. The dataset is included: 500 cities, given as (x, y) points.
 
-Overview
-This Python project implements a Genetic Algorithm to solve the Traveling Salesman Problem (TSP). It utilizes PMX crossover and inversion mutation to optimize routes.
+## How it works
 
-Usage
-Install required libraries:
-bash
-Copy code
-pip install matplotlib
-Run the algorithm:
-python
-Copy code
+1. **Start:** build a population of random routes.
+2. **Selection:** roulette wheel, so shorter routes have a higher chance of being picked.
+3. **Crossover:** PMX (partially mapped crossover). Every child still visits each city exactly once.
+4. **Mutation:** inversion, which reverses a random part of the route.
+5. **Tracking:** the best distance of each generation is printed and plotted.
 
-# Example usage
+## Run it
 
-from genetic_algorithm import genetic_algorithm, init_points
+```bash
+pip install matplotlib notebook
+jupyter notebook GeneticAlgorithm.ipynb
+```
 
-data = [...] # Your dataset here
-population_size = 100
-generations = 10
+To try other settings, change `population_size` and `generations` in the last code cell.
 
-points = init_points(data)
-genetic_algorithm(points, population_size, generations)
-Customization
-Adjust parameters like population_size and generations for different results.
-Explore and modify PMX crossover and inversion mutation functions in genetic_algorithm.py for further optimization.
-License
-This project is licensed under the MIT License - see the LICENSE file for details.
+## Example result
+
+With 100 routes and 10 generations (seed 42), the best distance goes from 195,947 to 194,052. The gain is small: the notebook shows how the algorithm works and isn't tuned to find the best route.
+
+## Files
+
+- `GeneticAlgorithm.ipynb`: the code, with notes in Persian
+- `GeneticAlgorithm.html`: the same notebook, exported for reading in a browser
